@@ -17,7 +17,7 @@
     <url>https://github.com/Common-Provenance-Framework/CPF-Components-Generator</url>
 
     <properties>
-        <bouncycastle.version>1.86</bouncycastle.version>
+        <bouncycastle.version>1.87</bouncycastle.version>
     </properties>
 
     <dependencies>
