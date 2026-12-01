@@ -1,6 +1,6 @@
 package org.commonprovenanceframework.componentsgenerator.core;
 
-import cz.muni.fi.cpm.template.schema.HashAlgorithms;
+import org.commonprovenanceframework.cpm.template.schema.HashAlgorithms;
 import org.openprovenance.prov.model.QualifiedName;
 
 class ForwardConnectorMetadata {

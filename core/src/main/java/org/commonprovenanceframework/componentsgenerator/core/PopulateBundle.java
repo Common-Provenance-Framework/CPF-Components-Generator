@@ -1,9 +1,9 @@
 package org.commonprovenanceframework.componentsgenerator.core;
 
-import cz.muni.fi.cpm.constants.CpmAttribute;
-import cz.muni.fi.cpm.divided.ordered.CpmOrderedFactory;
-import cz.muni.fi.cpm.model.CpmDocument;
-import cz.muni.fi.cpm.vanilla.CpmProvFactory;
+import org.commonprovenanceframework.cpm.constants.CpmAttribute;
+import org.commonprovenanceframework.cpm.divided.ordered.CpmOrderedFactory;
+import org.commonprovenanceframework.cpm.model.CpmDocument;
+import org.commonprovenanceframework.cpm.vanilla.CpmProvFactory;
 import org.openprovenance.prov.model.*;
 
 import java.util.ArrayList;

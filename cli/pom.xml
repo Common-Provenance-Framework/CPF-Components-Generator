@@ -4,7 +4,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
-        <groupId>org.commonprovenanceframework</groupId>
+        <groupId>org.commonprovenanceframework.componentsgenerator</groupId>
         <artifactId>componentsgenerator</artifactId>
         <version>3.0.0</version>
     </parent>
@@ -16,24 +16,22 @@
     <url>https://github.com/Common-Provenance-Framework/CPF-Components-Generator</url>
 
     <properties>
-        <cpm.toolbox.dir>${project.basedir}/../resources/CPM-Toolbox</cpm.toolbox.dir>
-
         <picocli.version>4.7.7</picocli.version>
     </properties>
 
     <dependencies>
         <dependency>
-            <groupId>org.commonprovenanceframework</groupId>
+            <groupId>org.commonprovenanceframework.componentsgenerator</groupId>
             <artifactId>core</artifactId>
             <version>${project.version}</version>
         </dependency>
 
         <dependency>
-            <groupId>cz.muni.fi.cpm</groupId>
+            <groupId>org.commonprovenanceframework.cpm</groupId>
             <artifactId>cpm-core</artifactId>
         </dependency>
         <dependency>
-            <groupId>cz.muni.fi.cpm</groupId>
+            <groupId>org.commonprovenanceframework.cpm</groupId>
             <artifactId>cpm-template</artifactId>
         </dependency>
 

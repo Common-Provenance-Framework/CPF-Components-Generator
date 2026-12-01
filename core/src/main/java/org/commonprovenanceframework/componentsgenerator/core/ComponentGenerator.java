@@ -1,13 +1,13 @@
 package org.commonprovenanceframework.componentsgenerator.core;
 
-import cz.muni.fi.cpm.constants.CpmType;
-import cz.muni.fi.cpm.divided.ordered.CpmOrderedFactory;
-import cz.muni.fi.cpm.model.CpmDocument;
-import cz.muni.fi.cpm.model.ICpmProvFactory;
-import cz.muni.fi.cpm.model.INode;
-import cz.muni.fi.cpm.template.mapper.TemplateProvMapper;
-import cz.muni.fi.cpm.template.schema.*;
-import cz.muni.fi.cpm.vanilla.CpmProvFactory;
+import org.commonprovenanceframework.cpm.constants.CpmType;
+import org.commonprovenanceframework.cpm.divided.ordered.CpmOrderedFactory;
+import org.commonprovenanceframework.cpm.model.CpmDocument;
+import org.commonprovenanceframework.cpm.model.ICpmProvFactory;
+import org.commonprovenanceframework.cpm.model.INode;
+import org.commonprovenanceframework.cpm.template.mapper.TemplateProvMapper;
+import org.commonprovenanceframework.cpm.template.schema.*;
+import org.commonprovenanceframework.cpm.vanilla.CpmProvFactory;
 import org.openprovenance.prov.interop.InteropFramework;
 import org.openprovenance.prov.model.*;
 import org.openprovenance.prov.model.interop.Formats;
