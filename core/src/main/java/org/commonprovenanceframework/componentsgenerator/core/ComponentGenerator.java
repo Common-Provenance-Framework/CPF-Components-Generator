@@ -11,6 +11,8 @@ import org.commonprovenanceframework.cpm.vanilla.CpmProvFactory;
 import org.openprovenance.prov.interop.InteropFramework;
 import org.openprovenance.prov.model.*;
 import org.openprovenance.prov.model.interop.Formats;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -19,6 +21,8 @@ import java.util.List;
 import java.util.Map;
 
 class ComponentGenerator {
+    private static final Logger log = LoggerFactory.getLogger(ComponentGenerator.class);
+
     private final String CpmNamespaceUrl = "https://www.commonprovenancemodel.org/cpm-namespace-v1-0/";
     private final String CpmPrefix = "cpm";
     private final String CpmSpecVersion = "1.0";
@@ -130,7 +134,7 @@ class ComponentGenerator {
                 .filter(bc -> bc.getId().equals(key))
                 .findFirst();
             if (optionalDerived.isEmpty()) {
-                System.err.println("No backward connector found for key: " + key + " in bundle: " + bundleName);
+                log.warn("No backward connector found for key '{}' in bundle '{}'", key, bundleName);
                 return;
             }
             var derived = optionalDerived.get();
@@ -236,6 +240,6 @@ class ComponentGenerator {
         }
 
         var bundleId = ((Bundle) document.getStatementOrBundle().getFirst()).getId();
-        System.out.println("Document: " + bundleId.getLocalPart() + " saved to " + path);
+        log.info("Document '{}' saved to '{}'", bundleId.getLocalPart(), path);
     }
 }

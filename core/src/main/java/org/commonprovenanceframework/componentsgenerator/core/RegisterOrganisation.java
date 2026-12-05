@@ -1,6 +1,8 @@
 package org.commonprovenanceframework.componentsgenerator.core;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -14,6 +16,8 @@ import java.util.List;
 import java.util.UUID;
 
 class RegisterOrganisation {
+    private static final Logger log = LoggerFactory.getLogger(RegisterOrganisation.class);
+
     public static void Execute(
             String storageUrlBase,
             String[] intermediateCertificates,
@@ -50,10 +54,10 @@ class RegisterOrganisation {
 
                 var keyPath = Path.of(outputFolder + "keys/" + organizationId + ".key");
                 Certificates.exportKey(bundle.getKey(), keyPath);
-                System.out.println("Generated key saved as: " + keyPath);
+                log.info("Generated key saved as '{}'", keyPath);
                 var certPath = Path.of(outputFolder + "certificates/" + organizationId + ".pem");
                 Certificates.exportCert(bundle.getCert(), certPath);
-                System.out.println("Generated certificate saved as: " + certPath);
+                log.info("Generated certificate saved as '{}'", certPath);
                 cert = Certificates.exportCertToString(bundle.getCert());
             } else {
                 cert = Files.readString(Path.of(clientCertificate));
@@ -85,7 +89,7 @@ class RegisterOrganisation {
                 throw new RuntimeException(response.body());
             }
 
-            System.out.println("Registered organisation: " + organizationId);
+            log.info("Registered organisation '{}'", organizationId);
         } catch (Exception e) {
             throw new RuntimeException(e);
         }

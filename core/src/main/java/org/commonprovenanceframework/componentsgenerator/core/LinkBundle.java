@@ -14,6 +14,8 @@ import org.openprovenance.prov.model.Other;
 import org.openprovenance.prov.model.QualifiedName;
 import org.openprovenance.prov.model.StatementOrBundle;
 import org.openprovenance.prov.vanilla.ProvFactory;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -23,6 +25,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 
 class LinkBundle {
+    private static final Logger log = LoggerFactory.getLogger(LinkBundle.class);
+
     private static final String StoragePrefix = "storage";
     private static final String MetaPrefix = "meta";
     private static final String OrgPrefix = "org";
@@ -178,16 +182,15 @@ class LinkBundle {
                 false
             );
             sourceVersions.put(source.source().bundleId(), bundle.getId().getLocalPart());
-            System.out.println("Stored version " + bundle.getId().getLocalPart()
-                + " of bundle " + source.source().bundleId() + " with a forward link");
+            log.info("Stored version '{}' of bundle '{}' with a forward link",
+                bundle.getId().getLocalPart(), source.source().bundleId());
         }
 
         if (outputFolder != null) {
             ComponentGenerator.exportDocument(newDocument.toDocument(), outputFolder + newDocument.getBundleId().getLocalPart(), createGraph);
         }
 
-        System.out.println("Linked bundle " + newDocument.getBundleId().getLocalPart()
-            + " to " + sources.size() + " source(s)");
+        log.info("Linked bundle '{}' to {} source(s)", newDocument.getBundleId().getLocalPart(), sources.size());
 
         return new GeneratedBundle(
             bundleName,

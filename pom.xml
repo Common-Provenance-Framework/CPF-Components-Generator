@@ -6,7 +6,7 @@
 
     <groupId>org.commonprovenanceframework.componentsgenerator</groupId>
     <artifactId>componentsgenerator</artifactId>
-    <version>3.0.0</version>
+    <version>3.1.0</version>
 
     <name>CPF Components Generator Root</name>
     <description>Generator of Common Provenance Model components, certificates and provenance chains.</description>

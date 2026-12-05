@@ -5,10 +5,14 @@ import org.commonprovenanceframework.cpm.divided.ordered.CpmOrderedFactory;
 import org.commonprovenanceframework.cpm.model.CpmDocument;
 import org.commonprovenanceframework.cpm.vanilla.CpmProvFactory;
 import org.openprovenance.prov.model.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.ArrayList;
 
 class PopulateBundle {
+    private static final Logger log = LoggerFactory.getLogger(PopulateBundle.class);
+
     public static String Execute(
             String bundlePath,
             String storageUrlBase,
@@ -144,7 +148,7 @@ class PopulateBundle {
                     keyPath,
                     true
             );
-            System.out.println("Stored version " + newId.getLocalPart() + " of bundle " + bundleId);
+            log.info("Stored version '{}' of bundle '{}'", newId.getLocalPart(), bundleId);
         }
 
         if (outputFolder != null) {
