@@ -12,6 +12,8 @@ import org.openprovenance.prov.model.Bundle;
 import org.openprovenance.prov.model.QualifiedName;
 import org.openprovenance.prov.model.Statement;
 import org.openprovenance.prov.vanilla.ProvFactory;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -20,6 +22,8 @@ import java.util.List;
 import java.util.Map;
 
 class GenerateChain {
+    private static final Logger log = LoggerFactory.getLogger(GenerateChain.class);
+
     public static List<GeneratedBundle> Execute(
             int provenanceChainLength,
             int branching,
@@ -68,7 +72,7 @@ class GenerateChain {
         var bundles = new HashMap<QualifiedName, CpmDocument>();
 
         for (int i = 0; i < provenanceChainLength; i++) {
-            System.out.println("Starting index: " + i);
+            log.debug("Starting index: {}", i);
             var documentGenerator = new ComponentGenerator(storage, organizationId);
             var doc = documentGenerator.createBundle(
                     provenanceChainLength == 1 ? bundleNameBase : bundleNameBase + i,
@@ -169,8 +173,7 @@ class GenerateChain {
         }
         redundantConnectors.addAll(previousConnectors);
 
-        System.out.println("Finished creating base documents.");
-        System.out.println("------");
+        log.debug("Finished creating base documents.");
 
         // Add redundant forward connectors
         var reverseConnectorDerivation = reverseMapping(connectorDerivationMapping);
@@ -280,7 +283,7 @@ class GenerateChain {
 
         var result = new ArrayList<GeneratedBundle>();
         bundles.forEach((k, v) -> {
-            System.out.println("The most recent bundle id for " + k.getLocalPart() + " is " + v.getBundleId().getLocalPart());
+            log.info("The most recent bundle id for '{}' is '{}'", k.getLocalPart(), v.getBundleId().getLocalPart());
             result.add(new GeneratedBundle(
                     k.getLocalPart(),
                     v.getBundleId().getLocalPart(),

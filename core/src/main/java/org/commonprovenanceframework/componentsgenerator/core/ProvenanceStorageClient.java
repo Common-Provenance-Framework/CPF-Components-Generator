@@ -4,6 +4,8 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.openprovenance.prov.interop.InteropFramework;
 import org.openprovenance.prov.model.interop.Formats;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
@@ -16,6 +18,8 @@ import java.text.MessageFormat;
 import java.util.Base64;
 
 class ProvenanceStorageClient {
+    private static final Logger log = LoggerFactory.getLogger(ProvenanceStorageClient.class);
+
     public static void storeDocument(String baseUrl, String documentJson, String bundleId, String orgId, String keyPath, boolean update) {
         try {
             ObjectMapper objectMapper = new ObjectMapper();
@@ -46,7 +50,7 @@ class ProvenanceStorageClient {
                 }
             }
         } catch (Exception e) {
-            System.err.println(e.getMessage());
+            log.error("Storing bundle '{}' of organization '{}' failed: {}", bundleId, orgId, e.getMessage());
             throw new RuntimeException(e);
         }
     }
@@ -103,7 +107,7 @@ class ProvenanceStorageClient {
 
             return new HashedDocument(document, hash);
         } catch (Exception e) {
-            System.err.println(e.getMessage());
+            log.error("Reading bundle '{}' of organization '{}' failed: {}", bundleId, orgId, e.getMessage());
             throw new RuntimeException(e);
         }
     }
